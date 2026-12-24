@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="KramKit\Checkout\Model\HostedMethods">
+        <arguments>
+            <argument name="guidancePaths" xsi:type="array">
+                <item name="adyen_card" xsi:type="string">kramkit_checkout/payment_guidance/adyen</item>
+                <item name="adyen_banks" xsi:type="string">kramkit_checkout/payment_guidance/adyen</item>
+            </argument>
+            <argument name="continuations" xsi:type="array">
+                <item name="adyen_card" xsi:type="object">KramKit\CheckoutAdyen\Model\Card\Proxy</item>
+                <item name="adyen_banks" xsi:type="object">KramKit\CheckoutAdyen\Model\Bank\Proxy</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="KramKit\CheckoutAdyen\Model\Settings">
+        <arguments>
+            <argument name="methods" xsi:type="object">Adyen\Payment\Helper\PaymentMethods\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\CheckoutAdyen\Model\Card">
+        <arguments>
+            <argument name="handoff" xsi:type="object">KramKit\CheckoutAdyen\Model\Handoff\Proxy</argument>
+            <argument name="config" xsi:type="object">Adyen\Payment\Helper\Config\Proxy</argument>
+            <argument name="adyen" xsi:type="object">Adyen\Payment\Helper\Data\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="KramKit\CheckoutAdyen\Model\Bank">
+        <arguments>
+            <argument name="handoff" xsi:type="object">KramKit\CheckoutAdyen\Model\Handoff\Proxy</argument>
+        </arguments>
+    </type>
+</config>

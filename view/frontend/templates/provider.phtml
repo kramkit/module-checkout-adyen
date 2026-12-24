@@ -1,0 +1,22 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+?>
+<fieldset class="kk-adyen"
+          data-sdk="<?= $escaper->escapeUrl($block->getViewFileUrl('Adyen_Payment::js/adyen.js')) ?>"
+          data-sdk-style="<?= $escaper->escapeUrl($block->getViewFileUrl('Adyen_Payment::css/adyen.css')) ?>">
+    <legend><?= $escaper->escapeHtml(__('Card details')) ?></legend>
+    <fieldset id="kk-adyen-fields" aria-label="<?= $escaper->escapeHtmlAttr(__('Secure card fields')) ?>">
+        <div id="kk-adyen-card" aria-busy="true"></div>
+    </fieldset>
+    <div id="kk-adyen-payload" hidden></div>
+    <p id="kk-adyen-status" role="status" aria-live="polite"
+       data-load-error="<?= $escaper->escapeHtmlAttr(__('Card payment could not load. Reload the page or choose another payment method.')) ?>"
+       data-card-error="<?= $escaper->escapeHtmlAttr(__('Check your card details and try again.')) ?>"
+       data-submitting="<?= $escaper->escapeHtmlAttr(__('Placing your order…')) ?>">
+        <?= $escaper->escapeHtml(__('Loading secure card fields…')) ?>
+    </p>
+    <button id="kk-adyen-submit" type="submit" class="action primary" aria-describedby="kk-adyen-status" disabled>
+        <?= $escaper->escapeHtml(__('Pay and place order')) ?>
+    </button>
+</fieldset>

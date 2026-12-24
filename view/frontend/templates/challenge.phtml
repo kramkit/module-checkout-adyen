@@ -1,0 +1,27 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+/** @var \KramKit\CheckoutAdyen\Model\CardChallenge $challenge */
+$challenge = $block->getData('challenge');
+?>
+<!doctype html>
+<html dir="auto">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= $escaper->escapeHtml(__('Card verification')) ?></title>
+    <script defer nonce="<?= $escaper->escapeHtmlAttr($block->getData('script_nonce')) ?>"
+            src="<?= $escaper->escapeUrl($block->getViewFileUrl('KramKit_CheckoutAdyen::js/challenge.js')) ?>"></script>
+</head>
+<body>
+<main>
+    <h1><?= $escaper->escapeHtml(__('Card verification')) ?></h1>
+    <p><?= $escaper->escapeHtml(__('If verification does not open automatically, continue below.')) ?></p>
+    <form id="kk-card-redirect" method="post" action="<?= $escaper->escapeUrl($challenge->url) ?>">
+        <input type="hidden" name="MD" value="<?= $escaper->escapeHtmlAttr($challenge->md) ?>">
+        <input type="hidden" name="PaReq" value="<?= $escaper->escapeHtmlAttr($challenge->paReq) ?>">
+        <button type="submit"><?= $escaper->escapeHtml(__('Continue to card verification')) ?></button>
+    </form>
+</main>
+</body>
+</html>
