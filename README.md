@@ -9,6 +9,14 @@ Use the installed Adyen Magento extension for one-time card payments and three r
 | `adyen_trustly` | Trustly redirect. |
 | `adyen_twint` | TWINT redirect. |
 
+## Install with Composer
+
+This release candidate is for staging and provider sandbox testing. From your staging Magento project root, install the exact candidate with Composer.
+
+```sh
+composer require 'kramkit/module-checkout-adyen:0.1.0-rc.1'
+```
+
 ## Install and configure
 
 1. Install KramKit Checkout 0.6.2 or a later 0.6 release and `adyen/module-payment` 11.5.0 with their dependencies. Deploy this adapter under `app/code/KramKit/CheckoutAdyen` or through your Composer repository. Enable `Adyen_Payment` and `KramKit_CheckoutAdyen`, run the Magento upgrade and include the module in compilation and storefront static content deployment.
